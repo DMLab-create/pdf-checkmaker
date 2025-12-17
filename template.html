@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Чек</title>
+  <style>
+    body {
+      font-family: DejaVu Sans, sans-serif;
+      font-size: 12pt;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 6px;
+    }
+    th {
+      text-align: left;
+    }
+    .right {
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Кассовый чек</h1>
+<p>Дата: {{ date }}</p>
+
+<table>
+  <tr>
+    <th>Товар</th>
+    <th class="right">Цена</th>
+    <th class="right">Кол-во</th>
+    <th class="right">Сумма</th>
+  </tr>
+
+  {% for row in rows %}
+  <tr>
+    <td>{{ row.product }}</td>
+    <td class="right">{{ row.price }}</td>
+    <td class="right">{{ row.qty }}</td>
+    <td class="right">{{ row.amount }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<p><b>Итого:</b> {{ total }}</p>
+
+</body>
+</html>
